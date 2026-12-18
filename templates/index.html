@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+
+            <h2>TravelMate AI</h2>
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('planner') }}">Trip Planner</a>
+
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+
+            <a href="{{ url_for('about') }}">About Us</a>
+
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <h1>Welcome to TravelMate AI</h1>
+
+        <h2>Intelligent Travel Planning Assistant</h2>
+
+        <p>
+            Plan your journey according to your budget,
+            interests and available time.
+        </p>
+
+        <a href="{{ url_for('planner') }}">
+            Plan Your Trip
+        </a>
+
+    </section>
+
+
+    <!-- Smart Features -->
+
+    <section class="features">
+
+        <h2>Our Smart Features</h2>
+
+        <div class="feature-card">
+
+            <h3>Smart Trip Planning</h3>
+
+            <p>Generate personalized travel plans.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Budget Calculator</h3>
+
+            <p>Calculate your estimated travel expenses.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Destination Recommendations</h3>
+
+            <p>Discover destinations based on your interests.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Hotel Recommendations</h3>
+
+            <p>Find accommodation according to your budget.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Daily Itinerary</h3>
+
+            <p>Get a day-by-day travel schedule.</p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Transportation Guide</h3>
+
+            <p>Find suitable transportation options.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Popular Destinations -->
+
+    <section class="destinations">
+
+        <h2>Popular Destinations in Pakistan</h2>
+
+        <p>Discover beautiful places for your next journey.</p>
+
+
+        <!-- Hunza Valley -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/hunza.jpg') }}"
+                 alt="Hunza Valley">
+
+            <h3>Hunza Valley</h3>
+
+            <p>
+                Explore beautiful mountains, lakes
+                and peaceful landscapes.
+            </p>
+
+        </div>
+
+
+        <!-- Skardu -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/skardu.jpg') }}"
+                 alt="Skardu">
+
+            <h3>Skardu</h3>
+
+            <p>
+                Experience natural beauty, adventure
+                and breathtaking scenery.
+            </p>
+
+        </div>
+
+
+        <!-- Islamabad -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/islamabad.jpg') }}"
+                 alt="Islamabad">
+
+            <h3>Islamabad</h3>
+
+            <p>
+                Discover the beautiful capital city
+                of Pakistan.
+            </p>
+
+        </div>
+
+
+        <!-- Lahore -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/lahore.jpg') }}"
+                 alt="Lahore">
+
+            <h3>Lahore</h3>
+
+            <p>
+                Explore history, culture
+                and traditional food.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('destinations') }}">
+            Explore More Destinations
+        </a>
+
+    </section>
+
+
+    <!-- How It Works -->
+
+    <section class="working">
+
+        <h2>How It Works</h2>
+
+        <p>Plan your perfect trip in three simple steps.</p>
+
+        <div class="step-card">
+
+            <h3>Step 1: Enter Your Travel Details</h3>
+
+            <p>
+                Select your destination, budget,
+                number of travelers and trip duration.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <h3>Step 2: Intelligent Analysis</h3>
+
+            <p>
+                Our system analyzes your budget
+                and travel preferences.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <h3>Step 3: Get Your Travel Plan</h3>
+
+            <p>
+                Receive personalized recommendations,
+                estimated expenses and a daily itinerary.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('planner') }}">
+            Start Planning Now
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>TravelMate AI</h2>
+
+        <p>Discover, Explore and Travel Smarter.</p>
+
+        <h3>Quick Links</h3>
+
+        <a href="{{ url_for('home') }}">Home</a>
+
+        <a href="{{ url_for('planner') }}">Trip Planner</a>
+
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+
+        <a href="{{ url_for('about') }}">About Us</a>
+
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <h3>About Our Project</h3>
+
+        <p>Intelligent Travel Planning Assistant</p>
+
+        <p>ITC Final Semester Project</p>
+
+        <p>BS Artificial Intelligence - Semester 1</p>
+
+        <hr>
+
+        <p>&copy; 2026 TravelMate AI. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>

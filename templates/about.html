@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us - TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+            <h2>TravelMate AI</h2>
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('planner') }}">Trip Planner</a>
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+        </nav>
+    </header>
+
+
+    <!-- About Hero Section -->
+
+    <section class="about-hero">
+
+        <h1>About TravelMate AI</h1>
+
+        <p>Your Intelligent Travel Planning Assistant</p>
+
+    </section>
+
+
+    <!-- Project Introduction -->
+
+    <section class="about-introduction">
+
+        <h2>Who We Are</h2>
+
+        <p>
+            TravelMate AI is an intelligent travel planning
+            website developed by BS Artificial Intelligence
+            students as an ITC semester project.
+        </p>
+
+        <p>
+            Our system helps users plan their trips according
+            to their budget, interests, travel duration
+            and personal preferences.
+        </p>
+
+        <p>
+            It provides destination recommendations,
+            estimated expenses, accommodation suggestions,
+            transportation options and daily travel itineraries.
+        </p>
+
+    </section>
+
+
+    <!-- Mission Section -->
+
+    <section class="mission">
+
+        <h2>Our Mission</h2>
+
+        <p>
+            Our mission is to make travel planning easier,
+            smarter and more affordable through technology.
+        </p>
+
+        <p>
+            We aim to help travelers make better decisions
+            and discover beautiful destinations in Pakistan.
+        </p>
+
+    </section>
+
+
+    <!-- Project Objectives -->
+
+    <section class="objectives">
+
+        <h2>Our Project Objectives</h2>
+
+        <ul>
+            <li>Make travel planning simple and convenient.</li>
+
+            <li>Provide personalized destination recommendations.</li>
+
+            <li>Calculate estimated travel expenses.</li>
+
+            <li>Suggest suitable accommodation options.</li>
+
+            <li>Recommend appropriate transportation.</li>
+
+            <li>Generate daily travel itineraries.</li>
+
+            <li>Promote tourism in Pakistan.</li>
+
+            <li>Apply programming concepts to real-world problems.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Technologies -->
+
+    <section class="technologies">
+
+        <h2>Technologies We Use</h2>
+
+        <div class="technology-card">
+
+            <h3>HTML</h3>
+
+            <p>
+                Used to create the structure and content
+                of the website.
+            </p>
+
+        </div>
+
+        <div class="technology-card">
+
+            <h3>CSS</h3>
+
+            <p>
+                Used to design an attractive and
+                responsive user interface.
+            </p>
+
+        </div>
+
+        <div class="technology-card">
+
+            <h3>Python</h3>
+
+            <p>
+                Used for budget calculations,
+                decision-making and travel recommendations.
+            </p>
+
+        </div>
+
+        <div class="technology-card">
+
+            <h3>Flask</h3>
+
+            <p>
+                Used to connect the website frontend
+                with the Python backend.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Intelligent System -->
+
+    <section class="mission">
+
+        <h2>Our Intelligent Recommendation System</h2>
+
+        <p>
+            TravelMate AI uses rule-based decision-making
+            to analyze user preferences and generate
+            suitable travel recommendations.
+        </p>
+
+        <p>
+            The system uses predefined destination information
+            and estimated costs to create personalized
+            travel plans.
+        </p>
+
+    </section>
+
+
+    <!-- Team Members -->
+
+    <section class="team">
+
+        <h2>Meet Our Team</h2>
+
+        <p>BS Artificial Intelligence - Semester 1</p>
+
+        <div class="team-card">
+            <h3>Ramisha khurram</h3>
+        </div>
+
+        <div class="team-card">
+            <h3>Shaheer usmani</h3>
+        </div>
+
+        <div class="team-card">
+            <h3>Aliza Asif</h3>
+        </div>
+
+        <div class="team-card">
+            <h3>Arham Abid</h3>
+        </div>
+
+        <div class="team-card">
+            <h3>Obaid</h3>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>TravelMate AI</h2>
+
+        <p>Discover, Explore and Travel Smarter.</p>
+
+        <h3>Quick Links</h3>
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('planner') }}">Trip Planner</a>
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <p>ITC Final Semester Project</p>
+
+        <hr>
+
+        <p>&copy; 2026 TravelMate AI. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>

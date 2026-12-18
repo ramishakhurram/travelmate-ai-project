@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Travel Plan - TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+
+            <h2>TravelMate AI</h2>
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('planner') }}">Trip Planner</a>
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        </nav>
+    </header>
+
+
+    <!-- Result Hero Section -->
+
+    <section class="result-hero">
+
+        <h1>Your Personalized Travel Plan</h1>
+
+        <h2>Hello, {{ name }}!</h2>
+
+        <p>
+            TravelMate AI has analyzed your preferences
+            and generated a personalized travel plan.
+        </p>
+
+    </section>
+
+
+    <!-- Trip Summary -->
+
+    <section class="trip-summary">
+
+        <h2>Trip Summary</h2>
+
+        <p>
+            <strong>Traveler Name:</strong>
+            {{ name }}
+        </p>
+
+        <p>
+            <strong>Departure City:</strong>
+            {{ departure }}
+        </p>
+
+        <p>
+            <strong>Recommended Destination:</strong>
+            {{ destination }}
+        </p>
+
+        <p>
+            <strong>Number of Travelers:</strong>
+            {{ travelers }}
+        </p>
+
+        <p>
+            <strong>Trip Duration:</strong>
+            {{ days }} Days
+        </p>
+
+        <p>
+            <strong>Travel Interest:</strong>
+            {{ interest }}
+        </p>
+
+        <p>
+            <strong>Travel Type:</strong>
+            {{ travel_type }}
+        </p>
+
+    </section>
+
+
+    <!-- Budget Summary -->
+
+    <section class="budget-summary">
+
+        <h2>Budget Analysis</h2>
+
+        <div class="budget-card">
+
+            <h3>Your Total Budget</h3>
+
+            <p>PKR {{ budget }}</p>
+
+        </div>
+
+        <div class="budget-card">
+
+            <h3>Estimated Expenses</h3>
+
+            <p>PKR {{ total_cost }}</p>
+
+        </div>
+
+        <div class="budget-card">
+
+            <h3>Remaining Budget</h3>
+
+            <p>PKR {{ remaining_budget }}</p>
+
+        </div>
+
+
+        {% if remaining_budget >= 0 %}
+
+            <h3 style="color: green;">
+                Your trip is within your budget!
+            </h3>
+
+        {% else %}
+
+            <h3 style="color: red;">
+                Your estimated expenses exceed your budget.
+            </h3>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Expense Breakdown -->
+
+    <section class="expense-breakdown">
+
+        <h2>Estimated Expense Breakdown</h2>
+
+        <table>
+
+            <tr>
+                <th>Expense Category</th>
+                <th>Estimated Cost (PKR)</th>
+            </tr>
+
+            <tr>
+                <td>Accommodation</td>
+                <td>{{ hotel_cost }}</td>
+            </tr>
+
+            <tr>
+                <td>Food Expenses</td>
+                <td>{{ food_cost }}</td>
+            </tr>
+
+            <tr>
+                <td>Transportation</td>
+                <td>{{ transport_cost }}</td>
+            </tr>
+
+            <tr>
+                <td>Activities and Sightseeing</td>
+                <td>{{ activity_cost }}</td>
+            </tr>
+
+            <tr>
+                <td>Miscellaneous Expenses</td>
+                <td>{{ miscellaneous_cost }}</td>
+            </tr>
+
+            <tr>
+                <th>Total Estimated Expenses</th>
+                <th>{{ total_cost }}</th>
+            </tr>
+
+        </table>
+
+        <p>
+            All expenses are illustrative estimates.
+            Actual travel prices may vary.
+        </p>
+
+    </section>
+
+
+    <!-- Hotel Recommendation -->
+
+    <section class="hotel-recommendations">
+
+        <h2>Recommended Accommodation</h2>
+
+        <div class="feature-card">
+
+            <h3>{{ hotel }}</h3>
+
+            <p>{{ hotel_recommendation }}</p>
+
+            <p>
+                <strong>Estimated Accommodation Cost:</strong>
+                PKR {{ hotel_cost }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Transportation Recommendation -->
+
+    <section class="transport-recommendations">
+
+        <h2>Recommended Transportation</h2>
+
+        <div class="feature-card">
+
+            <h3>{{ transport }}</h3>
+
+            <p>{{ transport_recommendation }}</p>
+
+            <p>
+                <strong>Estimated Transportation Cost:</strong>
+                PKR {{ transport_cost }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Tourist Attractions -->
+
+    <section class="attractions">
+
+        <h2>Recommended Tourist Attractions</h2>
+
+        <ul>
+
+            {% for attraction in attractions %}
+
+                <li>{{ attraction }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+
+    <!-- Daily Itinerary -->
+
+    <section class="itinerary">
+
+        <h2>Your Daily Travel Itinerary</h2>
+
+        {% for day in itinerary %}
+
+            <div class="itinerary-card">
+
+                <h3>Day {{ loop.index }}</h3>
+
+                <p>{{ day }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <!-- Smart Recommendations -->
+
+    <section class="smart-recommendations">
+
+        <h2>Smart Travel Recommendations</h2>
+
+        {% for recommendation in recommendations %}
+
+            <div class="itinerary-card">
+
+                <p>{{ recommendation }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+<!-- Gemini AI Travel Plan -->
+
+<section class="ai-travel-plan">
+
+    <h2>Gemini AI Travel Assistant</h2>
+
+    <p>
+        Personalized travel suggestions powered by Google Gemini.
+    </p>
+
+    <div class="ai-response">
+    {{ ai_plan | safe }}
+    </div>
+
+    <p>
+        AI-generated suggestions may contain inaccuracies.
+        Verify travel information before departure.
+    </p>
+
+</section>
+
+    <!-- Result Actions -->
+    </button>
+
+</div>
+
+    <section class="result-actions">
+
+        <h2>Ready for Your Journey?</h2>
+<div class="download-section">
+    <button type="button" class="download-btn"
+            onclick="window.print()">
+        Download Travel Plan (PDF)
+    </button>
+</div>
+        <p>
+            You can generate another travel plan
+            or explore more destinations.
+        </p>
+
+        <a href="{{ url_for('planner') }}">
+            Plan Another Trip
+        </a>
+
+        <a href="{{ url_for('destinations') }}">
+            Explore Destinations
+        </a>
+
+        <a href="{{ url_for('home') }}">
+            Back to Home
+        </a>
+
+        <button type="button"
+                onclick="window.print()"
+                style="background-color: #E6B85C; color: #103B35;">
+
+            Print Travel Plan
+
+        </button>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>TravelMate AI</h2>
+
+        <p>Discover, Explore and Travel Smarter.</p>
+
+        <h3>Quick Links</h3>
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('planner') }}">Trip Planner</a>
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <p>ITC Final Semester Project</p>
+
+        <hr>
+
+        <p>&copy; 2026 TravelMate AI. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
