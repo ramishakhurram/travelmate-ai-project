@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trip Planner - TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+
+            <h2>TravelMate AI</h2>
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('planner') }}">Trip Planner</a>
+
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+
+            <a href="{{ url_for('about') }}">About Us</a>
+
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        </nav>
+    </header>
+
+
+    <!-- Trip Planner Section -->
+
+    <section class="planner">
+
+        <h1>Plan Your Perfect Trip</h1>
+
+        <p>
+            Enter your travel preferences and let TravelMate AI
+            create a personalized travel plan for you.
+        </p>
+
+        <form action="/generate-plan" method="POST">
+
+            <!-- User Name -->
+
+            <label for="name">Your Name:</label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="Enter your name"
+                   required>
+
+            <br><br>
+
+
+            <!-- Departure City -->
+
+            <label for="departure">Departure City:</label>
+
+            <select id="departure" name="departure" required>
+
+                <option value="">Select Departure City</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+
+            </select>
+
+            <br><br>
+
+
+            <!-- Destination -->
+
+            <label for="destination">Travel Destination:</label>
+
+            <select id="destination" name="destination" required>
+
+                <option value="">Select Destination</option>
+                <option value="Auto">Recommend a Destination</option>
+                <option value="Hunza">Hunza Valley</option>
+                <option value="Skardu">Skardu</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Lahore">Lahore</option>
+
+            </select>
+
+            <br><br>
+
+
+            <!-- Travel Budget -->
+
+            <label for="budget">Total Budget (PKR):</label>
+
+            <input type="number"
+                   id="budget"
+                   name="budget"
+                   placeholder="Example: 50000"
+                   min="1000"
+                   required>
+
+            <br><br>
+
+
+            <!-- Number of Travelers -->
+
+            <label for="travelers">Number of Travelers:</label>
+
+            <input type="number"
+                   id="travelers"
+                   name="travelers"
+                   min="1"
+                   max="20"
+                   placeholder="Example: 2"
+                   required>
+
+            <br><br>
+
+
+            <!-- Trip Duration -->
+
+            <label for="days">Trip Duration (Days):</label>
+
+            <input type="number"
+                   id="days"
+                   name="days"
+                   min="1"
+                   max="30"
+                   placeholder="Example: 5"
+                   required>
+
+            <br><br>
+
+
+            <!-- Travel Interest -->
+
+            <label for="interest">Travel Interest:</label>
+
+            <select id="interest" name="interest" required>
+
+                <option value="">Select Your Interest</option>
+                <option value="Nature">Nature</option>
+                <option value="Adventure">Adventure</option>
+                <option value="History">History and Culture</option>
+                <option value="Food">Food and Shopping</option>
+                <option value="Relaxation">Relaxation</option>
+                <option value="Photography">Photography</option>
+
+            </select>
+
+            <br><br>
+
+
+            <!-- Accommodation -->
+
+            <label for="hotel">Accommodation Preference:</label>
+
+            <select id="hotel" name="hotel" required>
+
+                <option value="">Select Accommodation</option>
+                <option value="Budget">Budget Hotel</option>
+                <option value="Standard">Standard Hotel</option>
+                <option value="Luxury">Luxury Hotel</option>
+
+            </select>
+
+            <br><br>
+
+
+            <!-- Transportation -->
+
+            <label for="transport">Transportation Preference:</label>
+
+            <select id="transport" name="transport" required>
+
+                <option value="">Select Transportation</option>
+                <option value="Auto">Recommend Transportation</option>
+                <option value="Bus">Bus</option>
+                <option value="Train">Train</option>
+                <option value="Car">Private Car</option>
+                <option value="Flight">Flight</option>
+
+            </select>
+
+            <br><br>
+
+
+            <!-- Travel Type -->
+
+            <label for="travel_type">Travel Type:</label>
+
+            <select id="travel_type" name="travel_type" required>
+
+                <option value="">Select Travel Type</option>
+                <option value="Solo">Solo Trip</option>
+                <option value="Family">Family Trip</option>
+                <option value="Friends">Friends Trip</option>
+                <option value="Couple">Couple Trip</option>
+
+            </select>
+
+            <br><br>
+
+
+            <!-- Form Buttons -->
+
+            <button type="submit">
+                Generate Travel Plan
+            </button>
+
+            <button type="reset">
+                Reset Form
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>TravelMate AI</h2>
+
+        <p>Discover, Explore and Travel Smarter.</p>
+
+        <h3>Quick Links</h3>
+
+        <a href="{{ url_for('home') }}">Home</a>
+
+        <a href="{{ url_for('planner') }}">Trip Planner</a>
+
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+
+        <a href="{{ url_for('about') }}">About Us</a>
+
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <p>ITC Final Semester Project</p>
+
+        <hr>
+
+        <p>&copy; 2026 TravelMate AI. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
+

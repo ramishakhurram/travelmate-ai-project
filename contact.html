@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+
+            <h2>TravelMate AI</h2>
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('planner') }}">Trip Planner</a>
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        </nav>
+    </header>
+
+
+    <!-- Contact Hero -->
+
+    <section class="contact-hero">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have questions, suggestions or feedback?
+            We would love to hear from you.
+        </p>
+
+    </section>
+
+
+    <!-- Contact Form -->
+
+    <section class="contact">
+
+        <h2>Send Us a Message</h2>
+
+        <p>Fill out the form below to share your feedback.</p>
+
+        {% if message %}
+
+            <p style="color: green; font-weight: bold;">
+                {{ message }}
+            </p>
+
+        {% endif %}
+
+        <form action="/send-message" method="POST">
+
+            <label for="name">Full Name:</label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <br><br>
+
+
+            <label for="email">Email Address:</label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email address"
+                   required>
+
+            <br><br>
+
+
+            <label for="subject">Subject:</label>
+
+            <select id="subject" name="subject" required>
+
+                <option value="">Select Subject</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Travel Assistance">Travel Assistance</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Technical Issue">Technical Issue</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+            <br><br>
+
+
+            <label for="message">Your Message:</label>
+
+            <textarea id="message"
+                      name="message"
+                      rows="6"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+            <br><br>
+
+
+            <button type="submit">
+                Send Message
+            </button>
+
+            <button type="reset">
+                Clear Form
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Project Information -->
+
+    <section class="contact-info">
+
+        <h2>Project Information</h2>
+
+        <h3>Project Name</h3>
+
+        <p>TravelMate AI</p>
+
+        <h3>Project Type</h3>
+
+        <p>Intelligent Travel Planning Assistant</p>
+
+        <h3>Department</h3>
+
+        <p>BS Artificial Intelligence</p>
+
+        <h3>Course</h3>
+
+        <p>Introduction to Information and Communication Technology</p>
+
+        <h3>Semester</h3>
+
+        <p>First Semester</p>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>TravelMate AI</h2>
+
+        <p>Discover, Explore and Travel Smarter.</p>
+
+        <h3>Quick Links</h3>
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('planner') }}">Trip Planner</a>
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <p>ITC Final Semester Project</p>
+
+        <hr>
+
+        <p>&copy; 2026 TravelMate AI. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>

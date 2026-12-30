@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Destinations - TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+
+            <h2>TravelMate AI</h2>
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('planner') }}">Trip Planner</a>
+
+            <a href="{{ url_for('destinations') }}">Destinations</a>
+
+            <a href="{{ url_for('about') }}">About Us</a>
+
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        </nav>
+    </header>
+
+
+    <!-- Destination Hero Section -->
+
+    <section class="destination-hero">
+
+        <h1>Explore Beautiful Pakistan</h1>
+
+        <p>
+            Discover amazing destinations and choose
+            the perfect place for your next adventure.
+        </p>
+
+    </section>
+
+
+    <!-- Destination Cards -->
+
+    <section class="destinations">
+
+        <h2>Discover Your Next Destination</h2>
+
+
+        <!-- Hunza Valley -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/hunza.jpg') }}"
+                 alt="Hunza Valley">
+
+            <h2>Hunza Valley</h2>
+
+            <p>
+                A beautiful valley surrounded by mountains,
+                lakes and historical forts.
+            </p>
+
+            <h3>Popular Attractions</h3>
+
+            <ul>
+                <li>Attabad Lake</li>
+                <li>Baltit Fort</li>
+                <li>Passu Cones</li>
+                <li>Karimabad</li>
+            </ul>
+
+            <p>
+                <strong>Best For:</strong>
+                Nature and Photography
+            </p>
+
+            <p>
+                <strong>Sample Daily Budget:</strong>
+                PKR 6,000 - 10,000
+            </p>
+
+            <a href="{{ url_for('planner') }}">
+                Plan Your Trip
+            </a>
+
+        </div>
+
+
+        <!-- Skardu -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/skardu.jpg') }}"
+                 alt="Skardu">
+
+            <h2>Skardu</h2>
+
+            <p>
+                A beautiful destination known for its
+                mountains, lakes and natural landscapes.
+            </p>
+
+            <h3>Popular Attractions</h3>
+
+            <ul>
+                <li>Shangrila Lake</li>
+                <li>Deosai National Park</li>
+                <li>Shigar Fort</li>
+                <li>Katpana Desert</li>
+            </ul>
+
+            <p>
+                <strong>Best For:</strong>
+                Adventure and Nature
+            </p>
+
+            <p>
+                <strong>Sample Daily Budget:</strong>
+                PKR 7,000 - 12,000
+            </p>
+
+            <a href="{{ url_for('planner') }}">
+                Plan Your Trip
+            </a>
+
+        </div>
+
+
+        <!-- Islamabad -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/islamabad.jpg') }}"
+                 alt="Islamabad">
+
+            <h2>Islamabad</h2>
+
+            <p>
+                The capital city of Pakistan, famous
+                for its greenery and peaceful environment.
+            </p>
+
+            <h3>Popular Attractions</h3>
+
+            <ul>
+                <li>Faisal Mosque</li>
+                <li>Daman-e-Koh</li>
+                <li>Pakistan Monument</li>
+                <li>Rawal Lake</li>
+            </ul>
+
+            <p>
+                <strong>Best For:</strong>
+                Sightseeing and Relaxation
+            </p>
+
+            <p>
+                <strong>Sample Daily Budget:</strong>
+                PKR 4,000 - 8,000
+            </p>
+
+            <a href="{{ url_for('planner') }}">
+                Plan Your Trip
+            </a>
+
+        </div>
+
+
+        <!-- Lahore -->
+
+        <div class="destination-card">
+
+            <img src="{{ url_for('static', filename='images/lahore.jpg') }}"
+                 alt="Lahore">
+
+            <h2>Lahore</h2>
+
+            <p>
+                A historical city famous for its culture,
+                traditional food and architecture.
+            </p>
+
+            <h3>Popular Attractions</h3>
+
+            <ul>
+                <li>Badshahi Mosque</li>
+                <li>Lahore Fort</li>
+                <li>Minar-e-Pakistan</li>
+                <li>Food Street</li>
+            </ul>
+
+            <p>
+                <strong>Best For:</strong>
+                History, Culture and Food
+            </p>
+
+            <p>
+                <strong>Sample Daily Budget:</strong>
+                PKR 4,000 - 7,000
+            </p>
+
+            <a href="{{ url_for('planner') }}">
+                Plan Your Trip
+            </a>
+
+        </div>
+
+        <p>
+            Note: Daily budgets are illustrative estimates
+            per person, excluding intercity transportation.
+            Actual prices may vary.
+        </p>
+
+    </section>
+
+
+    <!-- Start Planning Section -->
+
+    <section class="working">
+
+        <h2>Ready for Your Next Adventure?</h2>
+
+        <p>
+            Create your personalized travel plan
+            according to your budget and interests.
+        </p>
+
+        <a href="{{ url_for('planner') }}">
+            Start Planning Now
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>TravelMate AI</h2>
+
+        <p>Discover, Explore and Travel Smarter.</p>
+
+        <h3>Quick Links</h3>
+
+        <a href="{{ url_for('home') }}">Home</a>
+
+        <a href="{{ url_for('planner') }}">Trip Planner</a>
+
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+
+        <a href="{{ url_for('about') }}">About Us</a>
+
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <p>ITC Final Semester Project</p>
+
+        <hr>
+
+        <p>&copy; 2026 TravelMate AI. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
