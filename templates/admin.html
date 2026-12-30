@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel | TravelMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #eaf4f1;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            width: 94%;
+            max-width: 1200px;
+            margin: 40px auto;
+            color: #103b35;
+        }
+
+        .login {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #116856;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .summary {
+            background: #103b35;
+            color: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #116856;
+            color: white;
+        }
+
+        .delete {
+            background: #c0392b;
+        }
+
+        .error {
+            color: red;
+        }
+
+        a {
+            color: #116856;
+        }
+
+        td form {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            box-shadow: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>TravelMate AI</h2>
+
+        <a href="/">Home</a>
+        <a href="/planner.html">Trip Planner</a>
+        <a href="/admin">Admin Panel</a>
+    </nav>
+</header>
+
+<main>
+
+{% if login %}
+
+    <form class="login" method="POST">
+
+        <h1>Admin Login</h1>
+
+        <input type="hidden" name="csrf"
+               value="{{ session.csrf }}">
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <label>Username</label>
+
+        <input type="text" name="username"
+               placeholder="Enter username" required>
+
+        <label>Password</label>
+
+        <input type="password" name="password"
+               placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+{% else %}
+
+    <h1>TravelMate AI Admin Dashboard</h1>
+
+    <form action="/admin/logout" method="POST">
+
+        <input type="hidden" name="csrf"
+               value="{{ session.csrf }}">
+
+        <button type="submit">Logout</button>
+
+    </form>
+
+    <div class="summary">
+
+        <h2>Total Generated Plans: {{ total }}</h2>
+        <p>Saved Records: {{ rows|length }}</p>
+
+    </div>
+
+    <h2>Travel History Database</h2>
+
+    {% if rows %}
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Departure</th>
+                    <th>Destination</th>
+                    <th>Budget (PKR)</th>
+                    <th>Days</th>
+                    <th>Travelers</th>
+                    <th>Estimated Cost (PKR)</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in rows %}
+
+                <tr>
+
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.name }}</td>
+                    <td>{{ r.departure }}</td>
+                    <td>{{ r.destination }}</td>
+                    <td>{{ r.budget }}</td>
+                    <td>{{ r.days }}</td>
+                    <td>{{ r.travelers }}</td>
+                    <td>{{ r.total_cost }}</td>
+                    <td>{{ r.created }}</td>
+
+                    <td>
+
+                        <a href="/plans/{{ r.id }}">
+                            View Plan
+                        </a>
+
+                        <form action="/admin/delete/{{ r.id }}"
+                              method="POST"
+                              onsubmit="return confirm('Delete this record?')">
+
+                            <input type="hidden" name="csrf"
+                                   value="{{ session.csrf }}">
+
+                            <button class="delete" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No travel plans saved yet.</p>
+
+        <a href="/planner.html">
+            Generate a Travel Plan
+        </a>
+
+    {% endif %}
+
+{% endif %}
+
+</main>
+
+</body>
+</html>

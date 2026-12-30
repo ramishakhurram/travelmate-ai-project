@@ -6,3 +6,11 @@ messages.csv
 test_gemini.py
 venv/
 .venv/
+.env
+travel.db
+*.db
+*.db-wal
+*.db-shm
+.vscode/
+__pycache__/
+messages.csv
